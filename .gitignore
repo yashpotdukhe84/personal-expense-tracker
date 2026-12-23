@@ -1,0 +1,17 @@
+target/
+data/
+*.mv.db
+*.trace.db
+*.log
+*.class
+.env
+.env.*
+application-local.properties
+application-secret.properties
+static-backup*/
+HANDOFF.md
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
