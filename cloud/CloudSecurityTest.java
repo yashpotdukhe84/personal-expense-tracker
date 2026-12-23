@@ -32,6 +32,7 @@ class CloudSecurityTest {
         client.perform(get("/register")).andExpect(status().isOk());
         client.perform(get(month)).andExpect(status().is3xxRedirection());
         var session = register("first_user");
+        client.perform(get("/storage").session(session)).andExpect(jsonPath("$.mysql").value(false));
         var response = client.perform(get("/session-token").session(session))
             .andExpect(status().isOk()).andReturn().getResponse();
         var token = json.readTree(response.getContentAsString());

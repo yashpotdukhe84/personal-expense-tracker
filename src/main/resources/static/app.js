@@ -235,7 +235,16 @@ byId('search').oninput = render;
 month.onchange();
 
 if (document.body.dataset.hosted) {
-    document.querySelector('.subtitle').textContent = 'Demo · Your data resets on server restart. Use sample entries only.';
+    const subtitle = document.querySelector('.subtitle');
+    subtitle.textContent = 'Checking storage…';
+    fetch('/storage')
+        .then(response => response.json())
+        .then(storage => {
+            subtitle.textContent = storage.mysql
+                ? 'Your monthly spending and budget at a glance.'
+                : 'Demo · Your data resets on server restart. Use sample entries only.';
+        })
+        .catch(() => subtitle.textContent = 'Storage unavailable. Check before adding expenses.');
     const signOut = document.createElement('a');
     signOut.href = '/logout';
     signOut.textContent = 'Sign out';

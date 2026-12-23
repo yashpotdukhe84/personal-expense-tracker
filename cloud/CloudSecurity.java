@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.*;
@@ -25,10 +26,13 @@ public class CloudSecurity {
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private final String ownerHash;
     private final String page;
+    private final boolean mysql;
 
     public CloudSecurity(JdbcTemplate db, @Value("${POCKET_PASSWORD}") String password) throws IOException {
         if (password.isBlank() || password.length() < 16) throw new IllegalArgumentException("Set POCKET_PASSWORD");
         this.db = db;
+        mysql = Boolean.TRUE.equals(db.execute((ConnectionCallback<Boolean>) connection ->
+            "MySQL".equalsIgnoreCase(connection.getMetaData().getDatabaseProductName())));
         ownerHash = encoder.encode(password);
         page = new ClassPathResource("entry.html").getContentAsString(StandardCharsets.UTF_8);
     }
@@ -58,7 +62,9 @@ public class CloudSecurity {
     @GetMapping(value={"/login", "/register"}, produces="text/html;charset=UTF-8")
     @ResponseBody
     public String entry(CsrfToken token) {
-        return page.replace("{{csrf}}", token.getToken());
+        String notice = mysql ? "Your expenses and budgets are saved in MySQL."
+                : "Demo mode · New accounts and expenses disappear when the server restarts. Use sample data only.";
+        return page.replace("{{csrf}}", token.getToken()).replace("{{storage}}", notice);
     }
 
     @PostMapping("/register")
@@ -78,7 +84,15 @@ public class CloudSecurity {
     }
 
     @GetMapping("/health") @ResponseBody
-    public String health() { return "OK"; }
+    public String health() {
+        db.queryForObject("SELECT 1", Integer.class);
+        return "OK";
+    }
+
+    @GetMapping("/storage") @ResponseBody
+    public Map<String, Boolean> storage() {
+        return Map.of("mysql", mysql);
+    }
 
     @GetMapping("/session-token") @ResponseBody
     public Map<String,String> token(CsrfToken csrf) {

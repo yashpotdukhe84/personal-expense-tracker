@@ -30,11 +30,23 @@ mvn spring-boot:run
 
 Spring initializes missing tables from `schema.sql`. Close the terminal to clear the session variables.
 
-## Hosted demo
+## Hosted app
 
-[Sign in](https://pocket-yash-expenses.onrender.com/login) or [create an account](https://pocket-yash-expenses.onrender.com/register). Use sample expenses and a unique demo password. The hosted H2 database resets when the service restarts, including new accounts and budgets.
+[Sign in](https://pocket-yash-expenses.onrender.com/login) or [create an account](https://pocket-yash-expenses.onrender.com/register). Use a unique password. In H2 demo mode the database resets on restart, including accounts and budgets.
 
-The Docker build uses the account-aware controller and schema in cloud/. Spring Security handles sign-in and CSRF protection. Each query uses the signed-in username. The reserved owner account uses POCKET_PASSWORD from the hosting environment. Keep the password out of Git. The Docker build expects HTTPS through a proxy and an empty demo database with SPRING_DATASOURCE_URL set to `jdbc:h2:mem:pocket;MODE=MySQL;DB_CLOSE_DELAY=-1` and DB_USER set to `sa`. Do not point this build at an existing single-user database.
+The Docker build uses the account-aware controller and schema in cloud/. Spring Security handles sign-in and CSRF protection. Each query uses the signed-in username. The reserved owner account uses POCKET_PASSWORD from the hosting environment. Keep the password out of Git. Use HTTPS through a proxy.
+
+### Cloud MySQL
+
+Use a new, empty MySQL 8 database dedicated to the multi-user app. Keep the existing local single-user schema separate. Back up any demo entries before switching. H2 in-memory data cannot be recovered after restart.
+
+Set these variables in Render, keeping POCKET_PASSWORD unchanged.
+
+- SPRING_DATASOURCE_URL = `jdbc:mysql://HOST:PORT/DATABASE?sslMode=VERIFY_IDENTITY` using the assigned host, port and database name. Use a server certificate trusted by the Java runtime.
+- DB_USER and DB_PASSWORD = the cloud database credentials.
+- SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE = `3` for a small database.
+
+Deploy the latest commit. Spring initializes the account-aware tables. Check that /health responds, then sign in and verify /storage reports MySQL. Save a test entry, restart and confirm the entry remains. Never paste secrets into a commit or support message.
 
 ## Quick check
 
