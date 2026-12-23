@@ -30,17 +30,20 @@ mvn spring-boot:run
 
 Spring initializes missing tables from `schema.sql`. Close the terminal to clear the session variables.
 
-## Private deployment on Railway
+## Hosted Docker deployment
 
-Add a separate MySQL service named MySQL and a service built from this repository. Use the root Dockerfile. Set these variables on the application service through Railway's variable editor.
+The Docker build adds Spring Security, verifies login and API access using a separate in-memory test database, and listens on PORT behind an HTTPS proxy. Running Maven locally without Docker still uses the original localhost app.
 
-```text
-SPRING_DATASOURCE_URL=jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}
-DB_USER=${{MySQL.MYSQLUSER}}
-DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
-```
+Configure these settings in the hosting provider's environment editor. Never commit credentials.
 
-Keep both services private. The container listens on the platform's PORT. Check the logs for Started TrackerApplication. A private service needs private network access to view it. Add access controls before exposing the app or API to the internet.
+- POCKET_PASSWORD is a unique, randomly generated login password (at least 16 characters). The hosted username is `yash`.
+- SPRING_DATASOURCE_URL is the JDBC URL. For MySQL use `jdbc:mysql://HOST:PORT/DATABASE?sslMode=VERIFY_IDENTITY` with the provider's actual host, port and database. Use a trusted CA for the server certificate.
+- DB_USER and DB_PASSWORD belong to the hosted database.
+- SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE can be set to 3 on small databases.
+
+For temporary testing only, use `jdbc:h2:mem:pocket;MODE=MySQL;DB_CLOSE_DELAY=-1` and username `sa`. All in-memory data disappears when the service stops or restarts. Never store personal records in this mode.
+
+The health endpoint is /health. Sign out using the link in the dashboard. The authentication test in cloud/ uses a test-only value and cannot set the deployed password.
 
 ## Quick check
 

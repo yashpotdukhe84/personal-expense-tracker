@@ -63,9 +63,23 @@ byId('prev').onclick = () => shiftMonth(-1);
 byId('next').onclick = () => shiftMonth(1);
 
 async function api(path, method='GET', body) {
+    const headers = {'Content-Type':'application/json'};
+    if (document.body.dataset.hosted && method !== 'GET') {
+        const session = await fetch('/session-token');
+        if (session.redirected || !session.ok) {
+            window.location.assign('/login');
+            throw Error('Please sign in again.');
+        }
+        const token = await session.json();
+        headers[token.header] = token.value;
+    }
     const response = await fetch('/api/' + path, {
-        method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+        method, headers, body:JSON.stringify(body)
     });
+    if (response.redirected) {
+        window.location.assign('/login');
+        throw Error('Please sign in again.');
+    }
     if (!response.ok) throw Error(response.status === 400 ?
         'Check your date, name and amount.' : 'Request failed. Refresh and check the server.');
     if (method === 'GET') return response.json();
@@ -219,3 +233,11 @@ month.onchange = () => {
 byId('cancel').onclick = resetForm;
 byId('search').oninput = render;
 month.onchange();
+
+if (document.body.dataset.hosted) {
+    const signOut = document.createElement('a');
+    signOut.href = '/logout';
+    signOut.textContent = 'Sign out';
+    signOut.style.color = 'var(--accent)';
+    document.querySelector('.intro > div').append(signOut);
+}
