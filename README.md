@@ -6,7 +6,7 @@ A monthly spending dashboard built with Java 21, Spring Boot, Spring JDBC and My
 - Filter by category or search by name without changing the monthly totals.
 - Switch between light and dark mode. The browser remembers your preference.
 
-Pocket has a single shared ledger and no authentication. Keep it on localhost or a private network. Use fictional data for demos.
+The local Maven version has a single ledger and no authentication. Keep it on localhost or a private network. Use fictional data for demos.
 
 ## Run in VS Code
 
@@ -30,20 +30,11 @@ mvn spring-boot:run
 
 Spring initializes missing tables from `schema.sql`. Close the terminal to clear the session variables.
 
-## Hosted Docker deployment
+## Hosted demo
 
-The Docker build adds Spring Security, verifies login and API access using a separate in-memory test database, and listens on PORT behind an HTTPS proxy. Running Maven locally without Docker still uses the original localhost app.
+[Sign in](https://pocket-yash-expenses.onrender.com/login) or [create an account](https://pocket-yash-expenses.onrender.com/register). Use sample expenses and a unique demo password. The hosted H2 database resets when the service restarts, including new accounts and budgets.
 
-Configure these settings in the hosting provider's environment editor. Never commit credentials.
-
-- POCKET_PASSWORD is a unique, randomly generated login password (at least 16 characters). The hosted username is `yash`.
-- SPRING_DATASOURCE_URL is the JDBC URL. For MySQL use `jdbc:mysql://HOST:PORT/DATABASE?sslMode=VERIFY_IDENTITY` with the provider's actual host, port and database. Use a trusted CA for the server certificate.
-- DB_USER and DB_PASSWORD belong to the hosted database.
-- SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE can be set to 3 on small databases.
-
-For temporary testing only, use `jdbc:h2:mem:pocket;MODE=MySQL;DB_CLOSE_DELAY=-1` and username `sa`. All in-memory data disappears when the service stops or restarts. Never store personal records in this mode.
-
-The health endpoint is /health. Sign out using the link in the dashboard. The authentication test in cloud/ uses a test-only value and cannot set the deployed password.
+The Docker build uses the account-aware controller and schema in cloud/. Spring Security handles sign-in and CSRF protection. Each query uses the signed-in username. The reserved owner account uses POCKET_PASSWORD from the hosting environment. Keep the password out of Git. The Docker build expects HTTPS through a proxy and an empty demo database with SPRING_DATASOURCE_URL set to `jdbc:h2:mem:pocket;MODE=MySQL;DB_CLOSE_DELAY=-1` and DB_USER set to `sa`. Do not point this build at an existing single-user database.
 
 ## Quick check
 

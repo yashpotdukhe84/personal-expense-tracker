@@ -2,7 +2,8 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /project
 COPY pom.xml .
 COPY src ./src
-COPY cloud/CloudSecurity.java ./src/main/java/com/yash/tracker/
+COPY cloud/entry.html cloud/schema.sql ./src/main/resources/
+COPY cloud/ExpenseController.java cloud/CloudSecurity.java ./src/main/java/com/yash/tracker/
 COPY cloud/CloudSecurityTest.java ./src/test/java/com/yash/tracker/
 RUN sed -i 's/<body>/<body data-hosted="true">/' src/main/resources/static/index.html
 RUN mvn -B -Phosted package

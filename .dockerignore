@@ -7,3 +7,5 @@ src/main/resources/application-local.properties
 src/main/resources/application-secret.properties
 !cloud/
 !cloud/*.java
+!cloud/entry.html
+!cloud/schema.sql

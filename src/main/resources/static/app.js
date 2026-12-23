@@ -235,6 +235,7 @@ byId('search').oninput = render;
 month.onchange();
 
 if (document.body.dataset.hosted) {
+    document.querySelector('.subtitle').textContent = 'Demo · Your data resets on server restart. Use sample entries only.';
     const signOut = document.createElement('a');
     signOut.href = '/logout';
     signOut.textContent = 'Sign out';

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Pocket</title>
+<script>
+const joining = location.pathname === '/register';
+document.documentElement.className = joining ? 'joining' : 'returning';
+if (joining) document.title = 'Create account · Pocket';
+try {
+  const theme = localStorage.getItem('pocket-theme');
+  if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('dark');
+} catch {}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f3fc;--paper:white;--ink:#211a40;--quiet:#69647e;--line:#ddd9ec;--accent:#5938d3;--alert:#ac2749}
+.dark{color-scheme:dark;--bg:#100f20;--paper:#1c1a31;--ink:#fbfaff;--quiet:#c0bbd6;--line:#45405e;--accent:#bfabff;--alert:#ff9bb3}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:4vw;background:radial-gradient(ellipse at 10% 0%,#ad99ff38,transparent 52%),var(--bg);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+main{display:grid;grid-template-columns:47% 53%;width:min(1010px,100%);border-radius:32px;overflow:hidden;background:var(--paper);box-shadow:0 28px 90px #311c781c}
+aside{background:radial-gradient(circle at 85% 24%,#986aff,transparent 55%),linear-gradient(150deg,#5834cc,#241662);color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;padding:44px;isolation:isolate}
+aside:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 117% 72%,transparent 0 15px,#ffffff16 16px,transparent 17px);z-index:-1}
+.brand{display:flex;align-items:center;gap:11px;font-size:26px;font-weight:750;letter-spacing:-1px}
+.brand svg{width:40px;padding:8px;transform:rotate(-8deg);border-radius:13px;background:#c6ffd8;color:#281663}
+.art{width:100%;max-width:390px;align-self:center;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+h2,h1{margin:0;line-height:1.09;letter-spacing:-.05em;font-size:clamp(32px,3.5vw,44px)}
+h2 em{color:#c4ffdb;font-weight:500;font-family:Georgia,serif}
+section{padding:54px clamp(32px,5vw,78px);align-self:center;min-width:0}
+p{color:var(--quiet);margin:12px 0 25px;font-size:15px}
+label{font-size:14px;font-weight:600;display:block;margin:17px 0 7px}
+input,button{font:inherit;color:inherit;border-radius:13px}
+input{width:100%;height:50px;border:1px solid var(--line);background:var(--paper);padding:0 14px}
+input[type=password],#password{padding-right:70px}
+:focus-visible{outline:3px solid #967cfa;outline-offset:2px}
+button{cursor:pointer;border:none;font-weight:600}
+.field{position:relative}
+#reveal{position:absolute;right:6px;top:5px;background:transparent;font-size:13px;color:var(--accent);padding:10px}
+.submit{width:100%;margin-top:24px;padding:15px;color:white;background:linear-gradient(110deg,#7351eb,#5029c1);box-shadow:0 8px 18px #6742cf33;transition:transform .2s}
+.submit:hover{transform:translateY(-2px)}
+.submit b{margin-left:8px}
+a{color:var(--accent);font-weight:650;text-underline-offset:4px}
+.switch{text-align:center;margin:24px 0}
+small{display:block;color:var(--quiet);font-size:13px}
+.notice{border-top:1px solid var(--line);padding-top:16px}
+#status{color:var(--alert);font-size:14px;margin:12px 0}
+#status:empty,.returning .new,.joining .old{display:none}
+@media(max-width:760px){
+body{padding:14px}main{display:block;max-width:460px;border-radius:24px}
+aside{padding:22px 25px;overflow:hidden}.art{position:absolute;right:6px;top:-15px;width:146px}
+h2{display:none}section{padding:30px 24px}.brand{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.art{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H5a2 2 0 0 1 0-4h13v4 M3 5v14q0 2 2 2h15V7 M21 11h-5a2 2 0 0 0 0 4h5z"/></svg>Pocket</div>
+<svg class="art" aria-hidden="true" viewBox="0 0 400 320">
+<defs><linearGradient id="p" x2=".8" y2="1"><stop stop-color="#aa91ff"/><stop offset="1" stop-color="#7452eb"/></linearGradient></defs>
+<g transform="rotate(-12 200 170)">
+<rect x="52" y="85" width="286" height="175" rx="23" fill="#23106b" opacity=".45"/>
+<rect x="52" y="68" width="286" height="175" rx="23" fill="url(#p)" stroke="#c1acff"/>
+<circle cx="95" cy="107" r="16" fill="#fff"/><circle cx="113" cy="107" r="16" fill="#d2ffa5" opacity=".85"/>
+<path d="M78 210h160M78 190h76" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g transform="rotate(12 253 160)">
+<path fill="#f7f4ff" d="M188 93h145v178l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-13 8Z"/>
+<path d="M210 121h55m-55 104h97" stroke="#c4bbdc" stroke-width="8" stroke-linecap="round"/>
+<path d="M216 198v-26m28 26v-44m28 44v-32m28 32v-60" stroke="#6543db" stroke-width="16" stroke-linecap="round"/>
+</g>
+<circle cx="145" cy="234" r="49" fill="#5cbc98"/><circle cx="145" cy="227" r="49" fill="#c6ffdb"/>
+<text x="145" y="247" font-size="57" font-weight="bold" fill="#29205b" text-anchor="middle">₹</text>
+<path fill="#dbffe9" d="M67 35q0 25 25 25-25 0-25 25 0-25-25-25 25 0 25-25M351 214q0 18 18 18-18 0-18 18 0-18-18-18 18 0 18-18"/>
+</svg>
+<h2>Every rupee<br><em>has a story.</em></h2>
+</aside>
+<section>
+<h1 class="old">Welcome back</h1><h1 class="new">Create account</h1>
+<p class="old">Sign in to see your monthly overview.</p>
+<p class="new">Start with a fresh budget and your own expense history.</p>
+<div id="status" role="status"></div>
+<form method="post" action="/login">
+<input type="hidden" name="_csrf" value="{{csrf}}">
+<label for="username">Username</label>
+<input id="username" name="username" autocomplete="username" autocapitalize="none" placeholder="Your username" required maxlength="32" pattern="[a-zA-Z0-9_]{3,32}">
+<small class="new">3–32 letters, numbers or underscores</small>
+<label for="password">Password</label>
+<div class="field"><input type="password" name="password" id="password" autocomplete="current-password" required placeholder="Enter password">
+<button id="reveal" type="button" aria-controls="password">Show</button></div>
+<div class="new">
+<small>Use 12 or more characters and a unique demo password.</small>
+<label for="confirm">Confirm password</label>
+<input type="password" name="confirm" id="confirm" disabled autocomplete="new-password" placeholder="Repeat password">
+</div>
+<button class="submit"><span class="old">Sign in</span><span class="new">Create account</span> <b>→</b></button>
+</form>
+<p class="switch old">New to Pocket? <a href="/register">Create account</a></p>
+<p class="switch new">Already registered? <a href="/login">Sign in</a></p>
+<small class="notice">Demo mode · New accounts and expenses disappear when the server restarts. Use sample data only.</small>
+</section>
+</main>
+<script>
+const form=document.querySelector('form');
+const pass=document.getElementById('password');
+const repeat=document.getElementById('confirm');
+const reveal=document.getElementById('reveal');
+if(joining){
+  form.action='/register';
+  pass.autocomplete='new-password';
+  pass.minLength=12;
+  repeat.disabled=false;
+  repeat.required=true;
+  form.oninput=()=>repeat.setCustomValidity(pass.value===repeat.value?'':'Passwords must match.');
+}
+reveal.onclick=()=>{
+  pass.type=pass.type==='password'?'text':'password';
+  reveal.textContent=pass.type==='password'?'Show':'Hide';
+};
+const messages={error:'Check your username and password.',name:'Choose another username.',length:'Use at least 12 characters and at most 72 bytes.',match:'Passwords must match.',created:'Account created. Sign in to continue.',logout:'You’re signed out.'};
+const statusBox=document.getElementById('status');
+const params=new URLSearchParams(location.search);
+for(const key of Object.keys(messages)) if(params.has(key)){
+ statusBox.textContent=messages[key];
+ if(key==='created'||key==='logout')statusBox.style.color='var(--accent)';
+}
+</script>
+</body>
+</html>
