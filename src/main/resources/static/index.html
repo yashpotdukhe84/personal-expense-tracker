@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-IN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pocket | Personal Expense Tracker</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <strong>
+                    <i data-icon="wallet"></i>Pocket</strong>
+                <div class="switch">
+                    <button id="prev" aria-label="Previous month" data-icon="back"></button>
+                    <label class="picker">
+                        <i data-icon="calendar"></i>
+                        <span id="period"></span>
+                        <input type="month" id="month" aria-label="Report month" required>
+                    </label>
+                    <button id="next" aria-label="Next month" data-icon="next"></button>
+                </div>
+                <button id="theme" aria-label="Toggle dark mode" data-icon="moon"></button>
+            </nav>
+        </header>
+        <main>
+            <div class="intro">
+                <div>
+                    <p class="eyebrow">YOUR MONEY, YOUR CLARITY</p>
+                    <h1>Monthly overview</h1>
+                    <p class="subtitle">Track your spending, one day at a time.</p>
+                </div>
+                <button class="primary mobile" id="jump">+ Add expense</button>
+            </div>
+            <section aria-label="Monthly summary">
+                <div class="hero">
+                    <div class="label">
+                        <i data-icon="wallet"></i>Remaining balance</div>
+                    <output id="left">—</output>
+                    <span id="note"></span>
+                    <svg id="waves" viewbox="0 0 440 180" preserveaspectratio="none" aria-hidden="true"></svg>
+                </div>
+                <div>
+                    <div class="label">
+                        <i data-icon="arrow"></i>Total spent</div>
+                    <output id="spent">—</output>
+                    <div class="usage">
+                        <progress id="meter" aria-label="Budget used"></progress>
+                        <span id="percent"></span>
+                    </div>
+                </div>
+                <div>
+                    <div class="label">
+                        <i data-icon="target"></i>Monthly budget</div>
+                    <output id="limit">—</output>
+                    <button id="adjust">
+                        <i data-icon="edit"></i>
+                        <span>Set budget</span>
+                    </button>
+                </div>
+            </section>
+            <article>
+                <aside>
+                    <h2>Expense history <small id="count"></small>
+                    </h2>
+                    <div class="tools">
+                        <label>
+                            <i data-icon="search"></i>
+                            <input type="search" id="search" aria-label="Search history" placeholder="Search expenses…">
+                        </label>
+                        <select id="filter" aria-label="Filter by category">
+                            <option value="">All categories</option>
+                        </select>
+                    </div>
+                    <div id="rows"></div>
+                </aside>
+                <aside id="editor">
+                    <h2>
+                        <i data-icon="plus"></i>
+                        <span id="heading">Add expense</span>
+                    </h2>
+                    <form id="entry">
+                        <label>Expense name<input name="title" placeholder="e.g. Lunch" required maxlength="80" pattern=".*\S.*">
+                        </label>
+                        <label>Amount (₹)<input name="amount" type="number" inputmode="decimal" min=".01" max="9999999999.99" step=".01" placeholder="0.00" required>
+                        </label>
+                        <div class="pair">
+                            <label>Category<select name="category">
+                                    <option>Food</option>
+                                    <option>Travel</option>
+                                    <option>Shopping</option>
+                                    <option>Bills</option>
+                                    <option>Health</option>
+                                    <option>Other</option>
+                                </select>
+                            </label>
+                            <label>Date<input name="date" type="date" min="1000-01-01" max="9999-12-31" required>
+                            </label>
+                        </div>
+                        <button class="primary" type="submit">
+                            <i data-icon="check"></i>Save expense</button>
+                        <button type="button" id="cancel" hidden>Cancel edit</button>
+                    </form>
+                </aside>
+            </article>
+        </main>
+        <dialog aria-label="Monthly budget">
+            <h2>Monthly budget</h2>
+            <form id="budget">
+                <label>Amount (₹)<input type="number" min=".01" max="9999999999.99" step=".01" placeholder="0.00" required>
+                </label>
+                <button class="primary">Save budget</button>
+                <button type="button" id="close">Cancel</button>
+            </form>
+        </dialog>
+        <p id="status" role="status"></p>
+    </body>
+</html>

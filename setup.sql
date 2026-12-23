@@ -1,0 +1,1 @@
+CREATE DATABASE IF NOT EXISTS expense_tracker CHARACTER SET utf8mb4;

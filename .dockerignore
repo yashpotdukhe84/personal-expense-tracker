@@ -1,0 +1,7 @@
+**
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+src/main/resources/application-local.properties
+src/main/resources/application-secret.properties
